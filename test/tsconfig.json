@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "strict": true, "module": "NodeNext", "target": "ES2022",
+    "noEmit": true, "allowArbitraryExtensions": true, "skipLibCheck": true,
+    "rootDirs": ["../src", "..", "../.vibe/declarations"], "types": []
+  },
+  "include": ["consumer.ts", "sidecar.ts"]
+}
