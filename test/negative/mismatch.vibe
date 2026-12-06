@@ -1,0 +1,2 @@
+import { layout_at } from "../../native/c/layout.c" with { type: "ffi" }
+export const bad = layout_at("zero")

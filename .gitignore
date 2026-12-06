@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.vibe/
+*.so
+*.o
+.zig-cache/

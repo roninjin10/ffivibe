@@ -1,0 +1,4 @@
+error Bad { code: number }
+export foreign "c" from "libbad" {
+  pure fn bad(): i32 ! Bad
+}

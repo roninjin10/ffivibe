@@ -1,0 +1,39 @@
+import { layout_at } from "../native/c/layout.c" with { type: "ffi" }
+
+export error ImageDecodeError { code: number }
+
+@repr("C")
+export schema ImageHeader {
+  readonly width: u32
+  readonly height: u32
+  readonly channels: u8
+  readonly flags: u8
+}
+
+@repr("C")
+export schema ImageStats {
+  readonly sum: u64
+  readonly min: u8
+  readonly max: u8
+}
+
+export foreign "c" from "libimgcodec" {
+  pure fn pixel_count(header: ptr<ImageHeader>): u64
+  pure fn grayscale(input: slice<u8>, out: mut slice<u8>, stats: mut ptr<ImageStats>): u32
+  effect fn parse_qoi(input: slice<u8>, out: mut ptr<ImageHeader>): void ! ImageDecodeError
+}
+
+export function layoutAt(index: number): number {
+  return layout_at(index)
+}
+
+export effect function decode(input: Uint8Array) {
+  const header = ImageHeader.alloc()
+  try parse_qoi(input, header)
+  const fields: ImageHeader = ImageHeader.read(header)
+  return { header: fields, pixels: pixel_count(header) }
+}
+
+export effect function inspectHeader(input: Uint8Array) {
+  return decode(input) catch { when ImageDecodeError(let e): e }
+}

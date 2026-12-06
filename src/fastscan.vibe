@@ -1,0 +1,3 @@
+export foreign "c" from "libfastscan" {
+  pure fn count_lf(input: slice<u8>): usize
+}

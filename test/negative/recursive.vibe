@@ -1,0 +1,2 @@
+@repr("C")
+export schema Node { readonly next: Node }

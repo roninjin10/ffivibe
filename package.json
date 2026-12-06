@@ -1,0 +1,31 @@
+{
+  "name": "ffivibe",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "ffivibe": "./bin/ffivibe.mjs"
+  },
+  "exports": {
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "check": "node bin/ffivibe.mjs check",
+    "build": "node bin/ffivibe.mjs build",
+    "test": "node bin/ffivibe.mjs test",
+    "bench": "node bin/ffivibe.mjs bench",
+    "inspect": "node bin/ffivibe.mjs inspect",
+    "prompt": "node bin/ffivibe.mjs prompt"
+  },
+  "dependencies": {
+    "effect": "4.2.0",
+    "vibelang-runtime": "0.0.16"
+  },
+  "devDependencies": {
+    "vibelang": "0.0.16",
+    "typescript": "5.9.3"
+  }
+}

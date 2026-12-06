@@ -1,0 +1,6 @@
+export foreign "c" from "libbad" {
+  pure fn overwrite(out: mut slice<u8>): void
+}
+export function bad(input: Readonly<Uint8Array>) {
+  return overwrite(input)
+}

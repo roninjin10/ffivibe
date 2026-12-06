@@ -1,0 +1,3 @@
+export foreign "c" from "libcompute" {
+  pure fn moving_mean(input: slice<f64>, out: mut slice<f64>, width: u32): usize
+}

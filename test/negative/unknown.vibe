@@ -1,0 +1,2 @@
+import { missing } from "../../native/c/layout.c" with { type: "ffi" }
+export const bad = missing()

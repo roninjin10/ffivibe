@@ -1,0 +1,4 @@
+export foreign "c" from "libcrypto_rle" {
+  pure fn rle_encode(input: slice<u8>, out: mut slice<u8>): usize
+  pure fn rle_decode(input: slice<u8>, out: mut slice<u8>): usize
+}
