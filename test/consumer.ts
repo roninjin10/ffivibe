@@ -5,9 +5,9 @@ import { count_lf } from "../dist/fastscan.js"
 import { rle_encode } from "../dist/crypto.js"
 import { moving_mean } from "../dist/compute.js"
 
-const bytes = Uint8Array.of(113,111,105,102, 0,0,0,2, 0,0,0,3, 3,0)
+const bytes = Uint8Array.of(113, 111, 105, 102, 0, 0, 0, 2, 0, 0, 0, 3, 3, 0)
 const program = E.gen(function* () {
-  const {header, pixels} = yield* decode(bytes)
+  const { header, pixels } = yield* decode(bytes)
   const h: ImageHeader = header
   const length: bigint = rle_encode(bytes, new Uint8Array(28))
   const lines: bigint = count_lf(bytes)

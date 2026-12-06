@@ -5,11 +5,15 @@ import { Capability } from "vibelang-runtime/ffi"
 
 export function inspect() {
   let i = 0
-  for (const [name, schema] of Object.entries({ImageHeader, ImageStats})) {
-    const {size, align, offsets} = schema
+  for (const [name, schema] of Object.entries({ ImageHeader, ImageStats })) {
+    const { size, align, offsets } = schema
     const actual = [size, align, ...Object.values(offsets)]
-    assert.deepEqual(actual, actual.map(() => layoutAt(i++)), name)
-    console.log(name, JSON.stringify({size, align, offsets}))
+    assert.deepEqual(
+      actual,
+      actual.map(() => layoutAt(i++)),
+      name,
+    )
+    console.log(name, JSON.stringify({ size, align, offsets }))
   }
   assert.equal(layoutAt(i), 0xffffffff)
 }

@@ -4,3 +4,6 @@ dist/
 *.so
 *.o
 .zig-cache/
+
+/test/negative/*.d.ts
+/test/negative/*.d.vibe.ts
