@@ -1,0 +1,3 @@
+// 0.0.16 cannot extract the unsafe extern signature. The cdylib exports it.
+import { rle_encode } from "../../native/rust/crypto.rs" with { type: "ffi" }
+export const bad = rle_encode(new Uint8Array(1), 1n, new Uint8Array(2), 2n)

@@ -36,6 +36,8 @@ function check() {
     namespace: 8103,
     unknown: 8103,
     mismatch: 8103,
+    rust: 8103,
+    go: 8103,
     pure: 8104,
     readonly: 8105,
   }

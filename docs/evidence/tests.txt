@@ -6,6 +6,8 @@ test/negative/recursive.vibe(2,36): error EK8102: @repr("C") schema `Node` canno
 test/negative/namespace.vibe(1,13): error EK8103: A native source import binds the functions it names: write `import { name } from "../../native/c/layout.c" with { type: "ffi" }`. A default or namespace import has no native value to bind.
 test/negative/unknown.vibe(1,10): error EK8103: FFI signature mismatch for missing: symbol is not exported by native source.
 test/negative/mismatch.vibe(2,30): error EK8103: FFI signature mismatch for layout_at: argument type "zero" does not match native parameter u32.
+test/negative/rust.vibe(2,10): error EK8103: FFI signature mismatch for rle_encode: symbol is not exported by native source.
+test/negative/go.vibe(3,32): error EK8103: FFI signature mismatch for moving_mean: argument type Float64Array<ArrayBuffer> does not match native parameter mut ptr<f64>.
 test/negative/pure.vibe(3,22): error EK8104: `pure fn` foreign call cannot declare typed Effect error (`! E`); use `effect fn` instead (EK8104).
 test/negative/readonly.vibe(5,20): error EK8105: Cannot pass immutable buffer (Readonly<Uint8Array<ArrayBufferLike>>) to mutable FFI parameter `mut slice`.
 bun
@@ -13,10 +15,12 @@ QOI, typed catch and path grant passed
 ImageHeader {"size":12,"align":4,"offsets":{"width":0,"height":4,"channels":8,"flags":9}}
 ImageStats {"size":16,"align":8,"offsets":{"sum":0,"min":8,"max":9}}
 5801 before/after load, slice guards and four kernels passed
+Zig named source import passed
 TypeScript consumer passed
 /opt/node/bin/node --experimental-ffi
 QOI, typed catch and path grant passed
 ImageHeader {"size":12,"align":4,"offsets":{"width":0,"height":4,"channels":8,"flags":9}}
 ImageStats {"size":16,"align":8,"offsets":{"sum":0,"min":8,"max":9}}
 5801 before/after load, slice guards and four kernels passed
+Zig named source import passed
 TypeScript consumer passed

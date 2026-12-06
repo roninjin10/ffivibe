@@ -1,3 +1,13 @@
+import { count_lf as scan } from "../native/zig/fastscan.zig" with { type: "ffi" }
+
+// The source extractor sees pointer and length as two arguments.
+export effect function scanSource(input: Uint8Array) {
+  const n = try Effect.try(() => BigInt(input.length))
+  const lines: bigint = scan(input, n)
+  return lines
+}
+
+// Prefer a slice for the hot loop. Its element count follows the view.
 export foreign "c" from "libfastscan" {
   pure fn count_lf(input: slice<u8>): usize
 }

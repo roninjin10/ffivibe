@@ -14,7 +14,7 @@ Use Linux x64 with Node 26.5.0, Bun 1.4.4, a C11 compiler, Zig 0.13.0, rustc and
 
 ```sh
 npm ci
-npm run check           # positive modules and seven intentional failures
+npm run check           # positive modules and nine intentional failures
 npm run build           # .so libraries, JS, .d.ts and .d.vibe.ts
 npm run inspect         # compare both schemas with compiled C
 npm test                # diagnostics, stock tsc and both runtime suites

@@ -1,0 +1,3 @@
+// Extracted Go pointers expect byte buffers. The slice binding accepts doubles.
+import { moving_mean } from "../../native/go/compute.go" with { type: "ffi" }
+export const bad = moving_mean(new Float64Array(2), 2n, new Float64Array(2), 2n, 2)
