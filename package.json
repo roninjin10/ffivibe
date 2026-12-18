@@ -21,11 +21,11 @@
     "prompt": "node bin/ffivibe.mjs prompt"
   },
   "dependencies": {
-    "effect": "4.2.0",
+    "effect": "4.2.1",
     "vibelang-runtime": "0.0.16"
   },
   "devDependencies": {
     "vibelang": "0.0.16",
-    "typescript": "5.9.3"
+    "typescript": "7.1.2"
   }
 }

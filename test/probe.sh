@@ -6,7 +6,7 @@ cd "$dir"
 node -v; bun -v; node --experimental-ffi -e 'console.log(Object.keys(require("node:ffi")))' || :
 for t in cc zig rustc go; do which $t || :; done
 echo '{"name":"probe","type":"module"}' > package.json
-npm install --no-audit --no-fund vibelang@0.0.16 vibelang-runtime@0.0.16 effect@4.2.0
+npm install --no-audit --no-fund vibelang@0.0.16 vibelang-runtime@0.0.16 effect@4.2.1
 command -v cc >/dev/null
 mkdir src
 echo '{"compilerOptions":{"target":"ES2022","module":"NodeNext","strict":true,"rootDir":"src","outDir":"dist","noEmitOnError":true,"rewriteRelativeImportExtensions":true,"skipLibCheck":true,"types":[],"allowArbitraryExtensions":true,"declaration":true},"include":["src"],"vibe":{"sidecarDir":".vibe/declarations"}}' > tsconfig.json

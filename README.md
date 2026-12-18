@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/roninjin10/ffivibe/actions/workflows/ci.yml/badge.svg)](https://github.com/roninjin10/ffivibe/actions/workflows/ci.yml)
 
-**Four native languages, one typed VibeLang 0.0.16 boundary.** Parse a QOI header in C, count line feeds in Zig, compress bytes in Rust and compute rolling means in Go. Run the same emitted ES modules under Bun 1.4.4 and Node 26.5.0 with `--experimental-ffi`.
+**Four native languages, one typed VibeLang 0.0.16 boundary.** Parse a QOI header in C, count line feeds in Zig, compress bytes in Rust and compute rolling means in Go. Run the same emitted ES modules under Bun 1.4.5 and Node 26.15.1 with `--experimental-ffi`.
 
 The FFI layer adds zero native binding dependencies. VibeLang and Effect provide the language runtime. Each kernel uses its language's toolchain and a C ABI. There is no N-API addon, node-gyp, cmake-js or napi-rs in the build.
 
@@ -10,7 +10,7 @@ The FFI layer adds zero native binding dependencies. VibeLang and Effect provide
 
 ## Run it
 
-Use Linux x64 with Node 26.5.0, Bun 1.4.4, a C11 compiler, Zig 0.13.0, rustc and Go 1.26 with cgo. The [CI workflow](.github/workflows/ci.yml) shows installation on Ubuntu. From the checkout run
+Use Linux x64 with Node 26.15.1, Bun 1.4.5, a C11 compiler, Zig 0.17.1, rustc and Go 1.27.5 with cgo. The [CI workflow](.github/workflows/ci.yml) shows installation on Ubuntu. From the checkout run
 
 ```sh
 npm ci

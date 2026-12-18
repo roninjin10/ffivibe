@@ -10,19 +10,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.5.0
+          node-version: 26.15.1
           cache: npm
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: 1.4.4
-      - uses: actions/setup-go@v6
+          bun-version: 1.4.5
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: '1.26.10'
+          go-version: '1.27.5'
           cache: false
       - name: Install C, Zig and Rust
         run: |
@@ -30,8 +30,10 @@ jobs:
           sudo apt-get install -y gcc libc6-dev
           rustup toolchain install stable --profile minimal
           rustup default stable
-          npm install --prefix "$RUNNER_TEMP/sdk" @ryoppippi/zig-linux-x64@0.13.0 --ignore-scripts
-          echo "$RUNNER_TEMP/sdk/node_modules/@ryoppippi/zig-linux-x64" >> "$GITHUB_PATH"
+          curl --fail --location --retry 3 https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz -o zig.tar.xz
+          echo "3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a  zig.tar.xz" | sha256sum --check
+          tar -C "$RUNNER_TEMP" -xf zig.tar.xz
+          echo "$RUNNER_TEMP/zig-x86_64-linux-0.17.1" >> "$GITHUB_PATH"
       - run: node -v && bun -v && go version && cc --version && zig version && rustc --version
       - run: npm ci
       - run: npm run build
