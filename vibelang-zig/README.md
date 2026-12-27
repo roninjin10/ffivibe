@@ -1,6 +1,8 @@
 # VibeLang Zig pilot for ffivibe
 
-The [manifest](../vibelang-zig.json) describes 1 regions on [the baseline](https://github.com/roninjin10/ffivibe/tree/6fa4687e6a7e7245983b7c70d45f8116a42b7fd7). Each declaration expands into the existing Zig at the specified lines. This is an opt-in experiment. The ordinary build still uses the tracked Zig directly.
+The [manifest](../vibelang-zig.json) describes one region on [the baseline](https://github.com/roninjin10/ffivibe/tree/6fa4687e6a7e7245983b7c70d45f8116a42b7fd7). Each declaration expands into the existing Zig at the specified lines. This is an opt-in experiment. The ordinary build still uses the tracked Zig directly.
+
+The first declaration in [counter.vzig](counter.vzig) is `counter i`. Its layout and field checks come from the form in the manifest.
 
 ## Reproduce
 
