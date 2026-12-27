@@ -152,3 +152,5 @@ console.log("5801 before/after load, slice guards and four kernels passed")
 const direct = Uint8Array.from({ length: 100 }, (_, i) => i % 11 === 0 ? 10 : 32).subarray(1, 99)
 assert.equal(await run(scanSource(direct)), BigInt(js.lines(direct)))
 console.log("Zig named source import passed")
+
+await import("./pixels.mjs")
