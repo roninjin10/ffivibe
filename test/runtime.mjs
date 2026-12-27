@@ -107,6 +107,14 @@ await run(
         const decoded = new Uint8Array(n)
         assert.equal(rle_decode(encoded.subarray(0, size), decoded), BigInt(n))
         assert.deepEqual(input, decoded)
+
+        // Decode into an offset view with spare capacity. Only the returned prefix may change.
+        const padded = new Uint8Array(n + 4).fill(0x7f)
+        const view = padded.subarray(1, n + 3)
+        assert.equal(rle_decode(encoded.subarray(0, size), view), BigInt(n))
+        assert.deepEqual(view.subarray(0, n), input)
+        assert.equal(padded[0], 0x7f)
+        assert.deepEqual([...padded.subarray(n + 1)], [0x7f, 0x7f, 0x7f])
       }
     }
   }),
