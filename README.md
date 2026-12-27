@@ -22,6 +22,8 @@ npm run bench           # use -- --smoke for a shorter correctness run
 npm run prompt          # print SKILL.md
 ```
 
+To refresh both sets of measurements, run `npm run bench -- --write` with Bun and a Node binary that supports `node:ffi`. A local smoke run can use Bun alone.
+
 The CLI also accepts `node bin/ffivibe.mjs help`. For a standalone TypeScript example after building, run
 
 ```sh
@@ -107,13 +109,13 @@ Native and JS columns are decimal MB/s. Ratios compare median JS time with media
 
 Runtime | Kernel | Input bytes | Native MB/s | JS MB/s | JS time / native time | Tiny call ns
 ---|---|---:|---:|---:|---:|---:
-Bun 1.4.4 | C grayscale | 4194304 | 3052.6 | 2511.8 | 1.22× | 250.0
-Bun 1.4.4 | Zig LF scan | 16777216 | 34258.8 | 2544.6 | 13.46× | 245.8
-Bun 1.4.4 | Rust RLE | 10485760 | 1901.2 | 1969.3 | 0.97× | 217.4
-Bun 1.4.4 | Go mean 64 | 8388608 | 5530.1 | 5730.3 | 0.97× | 485.5
-Node 26.5.0 | C grayscale | 4194304 | 2868.7 | 1541.0 | 1.86× | 865.9
-Node 26.5.0 | Zig LF scan | 16777216 | 34841.5 | 1852.6 | 18.81× | 223.4
-Node 26.5.0 | Rust RLE | 10485760 | 1993.3 | 1282.0 | 1.55× | 657.3
-Node 26.5.0 | Go mean 64 | 8388608 | 5567.0 | 5204.6 | 1.07× | 941.6
+Bun 1.4.5 | C grayscale | 4194304 | 2379.7 | 2188.9 | 1.09× | 249.4
+Bun 1.4.5 | Zig LF scan | 16777216 | 56804.5 | 2146.4 | 26.46× | 197.4
+Bun 1.4.5 | Rust RLE | 10485760 | 1447.1 | 1423.6 | 1.02× | 240.1
+Bun 1.4.5 | Go mean 64 | 8388608 | 3706.9 | 3218.3 | 1.15× | 562.3
+Node 26.15.1 | C grayscale | 4194304 | 2308.6 | 1231.4 | 1.87× | 1140.0
+Node 26.15.1 | Zig LF scan | 16777216 | 37318.3 | 1194.8 | 31.23× | 439.9
+Node 26.15.1 | Rust RLE | 10485760 | 1495.8 | 991.3 | 1.51× | 998.1
+Node 26.15.1 | Go mean 64 | 8388608 | 3571.9 | 970.4 | 3.68× | 1287.1
 
-The largest gain came from Zig scanning 16 MiB at a time. Bun's JS baselines edged out Rust and Go on this workload. The Go call also crosses cgo, which matters for short arrays. Use the [method and samples](docs/evidence/benchmarks.md) to compare on your machine.
+The Zig scan of 16 MiB byte arrays showed the largest speedup on both runtimes. Across 1,048,576 samples, the Go moving mean ran 1.15× as fast as its JS baseline on Bun and 3.68× as fast on Node. The Go call crosses cgo, which matters for short arrays. Use the [method and samples](docs/evidence/benchmarks.md) to compare on your machine.

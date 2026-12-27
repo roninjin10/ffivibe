@@ -68,11 +68,12 @@ function check() {
     console.log(match)
   }
 }
-function runtimes() {
+function runtimes(requireNode = false) {
   const list = [["bun", []]]
   if (spawnSync(process.execPath, ["--experimental-ffi", "-e", "require('node:ffi')"]).status === 0)
     list.push([process.execPath, ["--experimental-ffi"]])
   else if (process.env.CI) throw Error("CI requires Node with --experimental-ffi")
+  else if (requireNode) throw Error("bench --write requires Node with --experimental-ffi")
   else console.warn("Skipping Node because node:ffi is unavailable")
   return list
 }
@@ -95,6 +96,7 @@ function main() {
     case "test":
       check()
       run("node_modules/.bin/tsc", ["-p", "test"])
+      run(process.execPath, ["test/cli.mjs"])
       for (const [tool, flags] of runtimes()) {
         console.log(tool, ...flags)
         run(tool, [...flags, "test/runtime.mjs"])
@@ -102,11 +104,12 @@ function main() {
       }
       return
     case "bench": {
-      const results = runtimes().map(([tool, flags]) =>
+      const save = args.includes("--write")
+      const results = runtimes(save).map(([tool, flags]) =>
         JSON.parse(run(tool, [...flags, "bench/run.mjs", ...args], true)),
       )
-      if (args.includes("--write")) mkdirSync("docs/evidence", { recursive: true })
-      return report(results, args.includes("--write"))
+      if (save) mkdirSync("docs/evidence", { recursive: true })
+      return report(results, save)
     }
     default:
       throw Error(usage)

@@ -35,11 +35,27 @@ export function encode(src, out) {
 }
 
 export function moving(src, out, width) {
-  let sum = 0
-  for (let i = 0; i < src.length; i++) {
-    sum += src[i]
-    if (i >= width) sum -= src[i - width]
-    out[i] = sum / Math.min(width, i + 1)
+  // Same block algorithm as native/go/compute.go, so results match exactly.
+  const n = src.length
+  if (!Number.isInteger(width) || width <= 0 || out.length < n) return 0
+  const first = Math.min(n, width)
+  let head = 0
+  for (let i = 0; i < first; i++) {
+    head += src[i]
+    out[i] = head / (i + 1)
+  }
+  for (let start = width; start < n; start += width) {
+    const end = Math.min(start + width, n)
+    let tail = 0
+    for (let i = start + width - 1; i >= start; i--) {
+      if (i < end) out[i] = tail
+      tail += src[i - width]
+    }
+    head = 0
+    for (let i = start; i < end; i++) {
+      head += src[i]
+      out[i] = (out[i] + head) / width
+    }
   }
   return src.length
 }

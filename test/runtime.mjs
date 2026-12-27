@@ -85,6 +85,26 @@ await run(
     assert.equal(rle_decode(Uint8Array.of(255, 1), qoi), 0n)
     assert.equal(rle_encode(qoi, qoi), 0n)
     assert.equal(rle_encode(qoi, new Uint8Array(1)), 0n)
+    for (const [input, width, expected] of [
+      [[1e16, 1, 1], 1, [1e16, 1, 1]],
+      [[1e308, 1e308, 1], 1, [1e308, 1e308, 1]],
+      [[1e16, 1, 1, 1], 2, [1e16, 5e15, 1, 1]],
+      [[1, 1e16, 1, 1, 1], 2, [1, 5e15, 5e15, 1, 1]],
+    ]) {
+      const source = Float64Array.from(input)
+      for (const mean of [moving_mean, js.moving]) {
+        const output = new Float64Array(input.length)
+        assert.equal(Number(mean(source, output, width)), input.length)
+        assert.deepEqual([...output], expected)
+      }
+    }
+    // Overflow in a previous block must not poison later windows.
+    for (const mean of [moving_mean, js.moving]) {
+      const source = Float64Array.of(1e308, 1e308, 3, 5, 7)
+      const output = new Float64Array(source.length)
+      assert.equal(Number(mean(source, output, 2)), source.length)
+      assert.deepEqual([...output.slice(3)], [4, 6])
+    }
     for (const n of [1, 2, 7, 31, 32, 33, 63, 64, 65, 254, 255, 256, 513, 4097]) {
       const src = Uint8Array.from({ length: n + 2 }, (_, i) => (i * 71) % 17).subarray(1, n + 1)
       assert.equal(count_lf(src), BigInt(js.lines(src)))
@@ -93,6 +113,13 @@ await run(
       for (const w of [1, 3, 32, n + 1]) {
         const ref = new Float64Array(n)
         js.moving(data, ref, w)
+        // Independent direct sums over the active window on small integer cases.
+        if (n <= 65) {
+          for (let i = 0; i < n; i++) {
+            const window = data.subarray(Math.max(0, i + 1 - w), i + 1)
+            assert.equal(ref[i], window.reduce((a, b) => a + b, 0) / window.length)
+          }
+        }
         assert.equal(moving_mean(data, output.subarray(1, n + 1), w), BigInt(n))
         assert.deepEqual(output.subarray(1, n + 1), ref)
         assert.equal(output[n + 1], -1)

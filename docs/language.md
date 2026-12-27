@@ -29,7 +29,7 @@ A foreign block lets the author specify slices, mutability, error channels and t
 - [C](../native/c/imgcodec.c) parses the first 14 bytes of a QOI file, including big-endian dimensions. It validates the header only. Header flags hold the colorspace byte. Grayscale separately accepts decoded RGBA, ignores alpha, and writes one rounded luma byte per pixel plus sum, min and max. Supply a multiple of four input bytes. Status 1 means success and 0 rejects bad lengths.
 - [Zig](../native/zig/fastscan.zig) counts LF bytes in 32-byte groups with a scalar tail. A final unterminated line adds nothing.
 - [Rust](../native/rust/crypto.rs) uses byte pairs of run length and value. Allocate twice the input size for worst-case encoding. Decode into a known bounded size. Zero denotes empty input or failure, including overlapping buffers, short output or malformed pairs. Discard partial output on failure. RLE provides compression only.
-- [Go](../native/go/compute.go) takes finite doubles and a positive u32 window. Output needs one double per sample. Startup prefixes divide by their current size. Subsequent steps subtract the outgoing sample. Returns the number written, or zero on bad capacity or window. Floating point drift can accumulate.
+- [Go](../native/go/compute.go) takes finite doubles and a positive u32 window. Output needs one double per sample. Startup prefixes divide by their current size. Later windows add a suffix of the previous block to a prefix of the current one, so samples outside the window do not affect the result. Returns the number written, or zero on bad capacity or window. Ordinary rounding applies within each window. If a window's sum overflows, its output can be non-finite, but later windows recover.
 
 ## Handle errors and grants
 
