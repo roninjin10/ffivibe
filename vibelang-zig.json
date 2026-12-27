@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "forms": {
+    "counter": {
+      "fields": {
+        "name": "id"
+      },
+      "key": "name",
+      "emit": "    var $name: usize = 0;\n"
+    }
+  },
+  "regions": [
+    {
+      "source": "vibelang-zig/counter.vzig",
+      "file": "native/zig/fastscan.zig",
+      "form": "counter",
+      "start": 5,
+      "lines": 2
+    }
+  ]
+}
