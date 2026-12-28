@@ -1,9 +1,9 @@
 import * as E from "effect/Effect"
 import { Capability } from "vibelang-runtime/ffi"
-import { ImageHeader, decode } from "../dist/imgcodec.js"
-import { count_lf } from "../dist/fastscan.js"
-import { rle_encode } from "../dist/crypto.js"
-import { moving_mean } from "../dist/compute.js"
+import { ImageHeader, decode } from "ffivibe/imgcodec"
+import { count_lf } from "ffivibe/fastscan"
+import { rle_encode } from "ffivibe/crypto"
+import { moving_mean } from "ffivibe/compute"
 
 const bytes = Uint8Array.of(113, 111, 105, 102, 0, 0, 0, 2, 0, 0, 0, 3, 3, 0)
 const program = E.gen(function* () {

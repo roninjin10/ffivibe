@@ -1,13 +1,16 @@
 import assert from "node:assert/strict"
-import { spawnSync } from "node:child_process"
+import { execFileSync, spawnSync } from "node:child_process"
 import { fileURLToPath } from "node:url"
 
 const cli = fileURLToPath(new URL("../bin/ffivibe.mjs", import.meta.url))
 const stub = new URL("./no-node-ffi.mjs", import.meta.url).href
 const env = { ...process.env }
 delete env.CI
-const bench = (flag) =>
-  spawnSync(process.execPath, ["--import", stub, cli, "bench", flag], { encoding: "utf8", env })
+const bench = (flag, probe = "flag") =>
+  spawnSync(process.execPath, ["--import", stub, cli, "bench", flag], {
+    encoding: "utf8",
+    env: { ...env, FFIVIBE_TEST_PROBE: probe },
+  })
 
 const write = bench("--write")
 assert.equal(write.error, undefined)
@@ -16,10 +19,33 @@ assert.match(write.stderr, /bench --write requires Node/)
 assert.doesNotMatch(write.stderr, /STUB WRITE/)
 assert.equal(write.stdout, "")
 
-const smoke = bench("--smoke")
-assert.equal(smoke.error, undefined)
-assert.equal(smoke.status, 0, smoke.stdout + smoke.stderr)
-assert.match(smoke.stderr, /Skipping Node/)
-assert.match(smoke.stdout, /# FfiVibe measurements/)
-assert.doesNotMatch(smoke.stderr, /STUB WRITE/)
+for (const probe of ["flag", "module"]) {
+  const smoke = bench("--smoke", probe)
+  assert.equal(smoke.error, undefined)
+  assert.equal(smoke.status, 0, smoke.stdout + smoke.stderr)
+  assert.match(smoke.stderr, /Skipping Node/)
+  assert.match(smoke.stdout, /# FfiVibe measurements/)
+  assert.doesNotMatch(smoke.stderr, /STUB WRITE/)
+}
+
+for (const [probe, expected] of [
+  ["signal", /SIGSEGV/],
+  ["spawn", /probe spawn failed/],
+  ["failure", /unexpected probe failure/],
+]) {
+  const result = bench("--smoke", probe)
+  assert.equal(result.error, undefined)
+  assert.equal(result.status, 1, result.stdout + result.stderr)
+  assert.match(result.stderr, expected)
+  assert.doesNotMatch(result.stderr, /Skipping Node|STUB WRITE/)
+  assert.equal(result.stdout, "")
+}
 console.log("Benchmark evidence guard passed")
+
+// TypeScript can fall back to declarations beside the default JS export.
+const declaration = execFileSync(
+  process.execPath,
+  ["--conditions=types", "--input-type=module", "-e", 'console.log(import.meta.resolve("ffivibe/imgcodec"))'],
+  { encoding: "utf8", cwd: new URL("../", import.meta.url) },
+)
+assert.equal(declaration.trim(), new URL("../dist/imgcodec.d.ts", import.meta.url).href)

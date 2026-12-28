@@ -70,8 +70,17 @@ function check() {
 }
 function runtimes(requireNode = false) {
   const list = [["bun", []]]
-  if (spawnSync(process.execPath, ["--experimental-ffi", "-e", "require('node:ffi')"]).status === 0)
-    list.push([process.execPath, ["--experimental-ffi"]])
+  const probe = spawnSync(process.execPath, ["--experimental-ffi", "-e", "require('node:ffi')"], {
+    encoding: "utf8",
+  })
+  if (probe.error) throw probe.error
+  const badFlag = probe.status === 9 && /: bad option: --experimental-ffi$/m.test(probe.stderr)
+  const missingModule =
+    probe.status === 1 &&
+    /\[ERR_UNKNOWN_BUILTIN_MODULE\]: No such built-in module: node:ffi$/m.test(probe.stderr)
+  if (probe.status === 0) list.push([process.execPath, ["--experimental-ffi"]])
+  else if (!badFlag && !missingModule)
+    throw Error(`Node FFI probe failed (${probe.signal ?? probe.status})\n${probe.stderr ?? ""}`)
   else if (process.env.CI) throw Error("CI requires Node with --experimental-ffi")
   else if (requireNode) throw Error("bench --write requires Node with --experimental-ffi")
   else console.warn("Skipping Node because node:ffi is unavailable")
@@ -97,6 +106,7 @@ function main() {
       check()
       run("node_modules/.bin/tsc", ["-p", "test"])
       run(process.execPath, ["test/cli.mjs"])
+      run(process.execPath, ["--test", "test/docs.test.mjs"])
       for (const [tool, flags] of runtimes()) {
         console.log(tool, ...flags)
         run(tool, [...flags, "test/runtime.mjs"])

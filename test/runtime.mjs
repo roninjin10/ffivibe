@@ -58,6 +58,14 @@ console.log("QOI, typed catch and path grant passed")
 await run(
   E.sync(() => {
     inspect()
+    const inspectOffsets = (offsets) =>
+      inspect({ size: ImageHeader.size, align: ImageHeader.align, offsets })
+    assert.throws(
+      () => inspectOffsets({ height: 0, width: 4, channels: 8, flags: 9 }),
+      /ImageHeader: field offsets must be strictly increasing/,
+    )
+    assert.throws(() => inspectOffsets({ ...ImageHeader.offsets, extra: 10 }), /ImageHeader: fields/)
+    assert.throws(() => inspectOffsets({ width: 0, height: 4, channels: 8 }), /ImageHeader: fields/)
     const h = ImageHeader.alloc()
     ImageHeader.write(h, { width: 0xffffffff, height: 0xffffffff, channels: 4, flags: 0 })
     assert.equal(pixel_count(h), 0xffffffffn ** 2n)
@@ -78,11 +86,17 @@ await run(
       Object.assign(new DataView(new ArrayBuffer(24), offset, n), { BYTES_PER_ELEMENT: 8 })
     assert.throws(() => moving_mean(view(1, 8), doubles, 1), /not aligned/)
     assert.throws(() => moving_mean(view(0, 7), doubles, 1), /not a whole number/)
+    const means = new Float64Array(doubles.length)
+    assert.equal(moving_mean(doubles, means, 0), 0n)
+    assert.equal(moving_mean(doubles, means.subarray(1), 2), 0n)
     assert.equal(moving_mean(doubles, doubles, 0), 0n)
     assert.equal(moving_mean(doubles, doubles.subarray(1), 2), 0n)
     assert.equal(rle_decode(Uint8Array.of(0, 1), qoi), 0n)
     assert.equal(rle_decode(Uint8Array.of(1), qoi), 0n)
     assert.equal(rle_decode(Uint8Array.of(255, 1), qoi), 0n)
+    const repeated = Uint8Array.of(7, 7, 7, 7)
+    assert.equal(rle_encode(repeated, new Uint8Array(repeated.length)), 2n)
+    assert.equal(rle_encode(repeated, repeated), 0n)
     assert.equal(rle_encode(qoi, qoi), 0n)
     assert.equal(rle_encode(qoi, new Uint8Array(1)), 0n)
     for (const [input, width, expected] of [
