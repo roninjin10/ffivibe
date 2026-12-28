@@ -119,3 +119,13 @@ Node 26.15.1 | Rust RLE | 10485760 | 1495.8 | 991.3 | 1.51× | 998.1
 Node 26.15.1 | Go mean 64 | 8388608 | 3571.9 | 970.4 | 3.68× | 1287.1
 
 The Zig scan of 16 MiB byte arrays showed the largest speedup on both runtimes. Across 1,048,576 samples, the Go moving mean ran 1.15× as fast as its JS baseline on Bun and 3.68× as fast on Node. The Go call crosses cgo, which matters for short arrays. Use the [method and samples](docs/evidence/benchmarks.md) to compare on your machine.
+
+## Tested examples
+
+<!-- smithers:examples -->
+- Running `ffivibe prompt` prints the agent guide from SKILL.md. [Test](test/docs.test.mjs#L9)
+- Passing a read-only buffer to a mutable FFI slice fails with EK8105. [Test](test/docs.test.mjs#L13)
+<!-- tests fa9648a2453e69aaa7773bef02f4437816b7c864bafab9db7bcaff16e6d03188 -->
+<!-- /smithers:examples -->
+
+[Refresh these examples](https://github.com/smithersai/action/blob/40d0826e9f0fab38e189aa64ab8fa6a25af23303/docs/README.md) after changing the tests.

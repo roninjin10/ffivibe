@@ -46,3 +46,11 @@ Grant an exact trusted absolute path with `Capability.allowPaths([path])` around
 ## TypeScript
 
 Build first. [The consumer](../test/consumer.ts) imports emitted ESM with ordinary .d.ts declarations. [The sidecar check](../test/sidecar.ts) imports .vibe paths with allowArbitraryExtensions and rootDirs. Run `npm test` to exercise both resolution modes. The sidecar file is for type checking only. Use the compiled JS specifier at runtime.
+
+## Tested examples
+
+<!-- smithers:examples -->
+- Running `ffivibe prompt` prints the agent guide from SKILL.md. [Test](../test/docs.test.mjs#L9)
+- Passing a read-only buffer to a mutable FFI slice fails with EK8105. [Test](../test/docs.test.mjs#L13)
+<!-- tests fa9648a2453e69aaa7773bef02f4437816b7c864bafab9db7bcaff16e6d03188 -->
+<!-- /smithers:examples -->

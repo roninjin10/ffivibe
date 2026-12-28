@@ -14,3 +14,11 @@ Work from the package root on Linux x64. See [the binding guide](docs/language.m
 3. For a new struct, update the C layout oracle and the inspection loop together. Allocate through the schema. A pointer carries no capacity.
 4. Keep grants at the call site. Exercise denial before and after initial load. Test sentinels around subarrays, short buffers, boundary sizes and decoded results in `test/runtime.mjs`. Check both declaration paths with stock TypeScript.
 5. Rebuild after native edits. Inspect CI output for both runtimes. Only refresh evidence with a full `npm run bench -- --write` run. Preserve slower rows and update the README alongside the raw data.
+
+## Tested examples
+
+<!-- smithers:examples -->
+- Running `ffivibe prompt` prints the agent guide from SKILL.md. [Test](test/docs.test.mjs#L9)
+- Passing a read-only buffer to a mutable FFI slice fails with EK8105. [Test](test/docs.test.mjs#L13)
+<!-- tests fa9648a2453e69aaa7773bef02f4437816b7c864bafab9db7bcaff16e6d03188 -->
+<!-- /smithers:examples -->
