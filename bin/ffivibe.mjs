@@ -106,7 +106,7 @@ function main() {
       check()
       run("node_modules/.bin/tsc", ["-p", "test"])
       run(process.execPath, ["test/cli.mjs"])
-      run(process.execPath, ["--test", "test/docs.test.mjs"])
+      run(process.execPath, ["--test", "test/docs.test.mjs", "test/report.test.mjs"])
       for (const [tool, flags] of runtimes()) {
         console.log(tool, ...flags)
         run(tool, [...flags, "test/runtime.mjs"])
