@@ -6,10 +6,10 @@ const cli = fileURLToPath(new URL("../bin/ffivibe.mjs", import.meta.url))
 const stub = new URL("./no-node-ffi.mjs", import.meta.url).href
 const env = { ...process.env }
 delete env.CI
-const bench = (flag, probe = "flag") =>
+const bench = (flag, probe = "flag", environment = env) =>
   spawnSync(process.execPath, ["--import", stub, cli, "bench", flag], {
     encoding: "utf8",
-    env: { ...env, FFIVIBE_TEST_PROBE: probe },
+    env: { ...environment, FFIVIBE_TEST_PROBE: probe },
   })
 
 const write = bench("--write")
@@ -26,7 +26,18 @@ for (const probe of ["flag", "module"]) {
   assert.match(smoke.stderr, /Skipping Node/)
   assert.match(smoke.stdout, /# FfiVibe measurements/)
   assert.equal(smoke.stdout.match(/^Bun stub \| /gm)?.length, 4)
+  assert.deepEqual(
+    Array.from(smoke.stdout.matchAll(/^Bun stub \| (.+?) \| /gm), (match) => match[1]),
+    ["C grayscale", "Zig LF scan", "Rust RLE", "Go mean 64"],
+  )
   assert.doesNotMatch(smoke.stderr, /STUB WRITE/)
+
+  const required = bench("--smoke", probe, { ...env, CI: "true" })
+  assert.equal(required.error, undefined)
+  assert.equal(required.status, 1, required.stdout + required.stderr)
+  assert.match(required.stderr, /CI requires Node with --experimental-ffi/)
+  assert.doesNotMatch(required.stderr, /Skipping Node|STUB WRITE/)
+  assert.equal(required.stdout, "")
 }
 
 for (const [probe, expected] of [

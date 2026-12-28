@@ -22,7 +22,7 @@ npm run bench           # use -- --smoke for a shorter correctness run
 npm run prompt          # print SKILL.md
 ```
 
-To refresh both sets of measurements, run `npm run bench -- --write` with Bun and a Node binary that supports `node:ffi`. A local smoke run can use Bun alone.
+To refresh both sets of measurements, run `npm run bench -- --write` with Bun and a Node binary that supports `node:ffi`. A local smoke run can use Bun alone if Node lacks the FFI flag or module. CI requires both runtimes, even in smoke mode. Smoke runs check three sample pairs for each of the four kernels and leave the saved measurements untouched.
 
 The CLI also accepts `node bin/ffivibe.mjs help`. For a standalone TypeScript example after building, run
 

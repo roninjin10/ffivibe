@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import test from "node:test"
 import { validateResults } from "../bench/report.mjs"
+import { smokeResult } from "./smoke-result.mjs"
 
 const evidence = JSON.parse(readFileSync(new URL("../docs/evidence/benchmarks.json", import.meta.url)))
 
@@ -15,6 +16,7 @@ for (const [label, corrupt, error] of [
   ["incomplete run", (r) => r.pop(), /runtimes/],
   ["different platform", (r) => (r[1].arch += "-other"), /host/],
   ["smoke snapshot", (r) => (r[0].smoke = true), /smoke/],
+  ["missing repeat count", (r) => delete r[0].repeats, /repeat count/],
   ["missing kernel", (r) => r[0].rows.pop(), /kernels/],
   ["truncated pairs", (r) => r[1].rows[2].ffiNs.pop(), /Rust RLE ffiNs/],
   ["invalid time", (r) => (r[0].rows[1].jsNs[0] = 0), /Zig LF scan jsNs/],
@@ -29,13 +31,5 @@ for (const [label, corrupt, error] of [
 }
 
 test("a local smoke run uses three pairs per kernel", () => {
-  const data = structuredClone(evidence.slice(0, 1))
-  Object.assign(data[0], { smoke: true, repeats: 3 })
-  for (const row of data[0].rows) {
-    Object.assign(row, {
-      ffiNs: [8, 4, 2], jsNs: [2, 8, 16], smallNs: [3, 1, 2],
-      nativeMBps: row.bytes * 250, jsMBps: row.bytes * 125, speedup: 2, tinyNs: 2,
-    })
-  }
-  validateResults(data, false)
+  validateResults([smokeResult], false)
 })
