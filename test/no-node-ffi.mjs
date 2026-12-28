@@ -18,8 +18,27 @@ childProcess.spawnSync = (tool, flags) => {
         return { status: 1, stderr: "unexpected probe failure" }
     }
   }
-  if (tool === "bun" && flags.includes("bench/run.mjs")) {
-    const result = { runtime: "Bun stub", platform: "linux", arch: "x64", cpu: "stub", rows: [] }
+  if (tool === "bun" && flags.includes("bench/run.mjs") && flags.includes("--smoke")) {
+    const rows = ["C grayscale", "Zig LF scan", "Rust RLE", "Go mean 64"].map((kernel) => ({
+      kernel,
+      bytes: 1,
+      ffiNs: [8, 4, 2],
+      jsNs: [2, 8, 16],
+      smallNs: [3, 1, 2],
+      nativeMBps: 250,
+      jsMBps: 125,
+      speedup: 2,
+      tinyNs: 2,
+    }))
+    const result = {
+      runtime: "Bun stub",
+      platform: "linux",
+      arch: "x64",
+      cpu: "stub",
+      smoke: true,
+      repeats: 3,
+      rows,
+    }
     return { status: 0, stdout: JSON.stringify(result) }
   }
   throw Error("Unexpected command: " + [tool, ...flags].join(" "))

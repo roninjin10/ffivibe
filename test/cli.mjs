@@ -25,6 +25,7 @@ for (const probe of ["flag", "module"]) {
   assert.equal(smoke.status, 0, smoke.stdout + smoke.stderr)
   assert.match(smoke.stderr, /Skipping Node/)
   assert.match(smoke.stdout, /# FfiVibe measurements/)
+  assert.equal(smoke.stdout.match(/^Bun stub \| /gm)?.length, 4)
   assert.doesNotMatch(smoke.stderr, /STUB WRITE/)
 }
 
