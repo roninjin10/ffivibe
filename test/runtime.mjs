@@ -15,6 +15,7 @@ import { moving_mean } from "../dist/compute.js"
 import { count_lf, scanSource } from "../dist/fastscan.js"
 import { rle_encode, rle_decode } from "../dist/crypto.js"
 import { inspect } from "./layout.mjs"
+import { checkRle } from "./rle.mjs"
 import * as js from "../bench/reference.mjs"
 
 const run = (program, layer = Capability.allowAll) => E.runPromise(E.provide(program, layer))
@@ -99,6 +100,7 @@ await run(
     assert.equal(rle_encode(repeated, repeated), 0n)
     assert.equal(rle_encode(qoi, qoi), 0n)
     assert.equal(rle_encode(qoi, new Uint8Array(1)), 0n)
+    checkRle(rle_encode, rle_decode)
     for (const [input, width, expected] of [
       [[1e16, 1, 1], 1, [1e16, 1, 1]],
       [[1e308, 1e308, 1], 1, [1e308, 1e308, 1]],
